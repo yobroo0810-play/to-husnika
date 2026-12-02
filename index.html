@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spesial Buat Husnika Ilma Sakina ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-shapes">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="card">
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="step-indicator" id="step-indicator">Langkah 1 dari 10</div>
+
+    <!-- STEP 1: AMPLOP -->
+    <section class="step active" id="step-1">
+      <div class="badge-name">Untuk: Husnika Ilma Sakina</div>
+      <div class="icon-anim">💌</div>
+      <h1>Hai, Husnika! ✨</h1>
+      <p>Ada sebuah pesan kecil yang dibuat khusus buat kamu. Siap buat membukanya?</p>
+      <button class="btn primary" onclick="nextStep(2)">Buka Sekarang <i class="fa-solid fa-sparkles"></i></button>
+    </section>
+
+    <!-- STEP 2: CEK MOOD -->
+    <section class="step" id="step-2">
+      <div class="icon-anim">🌤️</div>
+      <h1>Gimana Kabar Husnika Hari Ini?</h1>
+      <p>Pilih yang paling menggambarkan suasana hati kamu sekarang ya:</p>
+      <div class="option-grid">
+        <button class="btn option" onclick="selectMood('happy', this)">Lagi Happy Banget 😊</button>
+        <button class="btn option" onclick="selectMood('chill', this)">Santai & Tenang 😌</button>
+        <button class="btn option" onclick="selectMood('tired', this)">Agak Capek Nih 🥱</button>
+        <button class="btn option" onclick="selectMood('bored', this)">Lagi Gabut Butuh Cerita ☕</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: MINI-GAME INISIAL -->
+    <section class="step" id="step-3">
+      <div class="icon-anim">🔐</div>
+      <h1 id="mood-title">Oke, Siap!</h1>
+      <p id="mood-reply">Untuk membuka gembok pesan selanjutnya, tekan urutan inisial namamu (<strong>H - I - S</strong>) di bawah ini!</p>
+      <div class="key-grid">
+        <button class="key-btn" onclick="checkInitial('I', this)">I</button>
+        <button class="key-btn" onclick="checkInitial('S', this)">S</button>
+        <button class="key-btn" onclick="checkInitial('H', this)">H</button>
+      </div>
+      <div class="key-status" id="key-status">Urutan: _ - _ - _</div>
+    </section>
+
+    <!-- STEP 4: TANGKAP BINTANG -->
+    <section class="step" id="step-4">
+      <div class="icon-anim">🌟</div>
+      <h1>Satu Tantangan Lagi!</h1>
+      <p>Ketuk bintang di bawah <strong>3 kali</strong> buat ngumpulin energi positif!</p>
+      <div class="star-box">
+        <button id="star-btn" class="star-btn" onclick="tapStar()">⭐</button>
+        <div class="star-counter" id="star-counter">0 / 3 Energi Terkumpul</div>
+      </div>
+    </section>
+
+    <!-- STEP 5: PESAN UTAMA -->
+    <section class="step" id="step-5">
+      <div class="icon-anim">📝</div>
+      <h1>Buat Husnika Ilma Sakina...</h1>
+      <div class="typing-box">
+        <p id="typing-text"></p>
+      </div>
+      <button class="btn primary hidden" id="btn-to-step6" onclick="nextStep(6)">
+        Lanjut <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </section>
+
+    <!-- STEP 6: QUIZ KEPRIBADIAN -->
+    <section class="step" id="step-6">
+      <div class="icon-anim">🎯</div>
+      <h1>Jujur deh...</h1>
+      <p>Dari 4 ini, mana yang paling menggambarkan diri kamu?</p>
+      <div class="option-grid">
+        <button class="btn option" onclick="personalityPick('sun', this)">Penyemangat & Hangat 🌻</button>
+        <button class="btn option" onclick="personalityPick('listener', this)">Pendengar yang Baik 🫶</button>
+        <button class="btn option" onclick="personalityPick('energy', this)">Seru & Penuh Energi ⚡</button>
+        <button class="btn option" onclick="personalityPick('calm', this)">Kalem & Dalem 🌊</button>
+      </div>
+      <div id="personality-reply" class="result-copy hidden"></div>
+      <button class="btn primary hidden" id="btn-to-step7" onclick="nextStep(7)">
+        Lanjut <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </section>
+
+    <!-- STEP 7: KARTU RAHASIA -->
+    <section class="step" id="step-7">
+      <div class="icon-anim">💫</div>
+      <h1>Kenapa Kamu Spesial</h1>
+      <p>Buka satu-satu kartunya ya, ada 4 hal kecil yang bikin kamu beda.</p>
+      <div class="flip-grid" id="flip-grid">
+        <button class="flip-card" onclick="flipCard(this)">
+          <span class="flip-front">?</span>
+          <span class="flip-back">Kamu tulus kalau ngobrol. Nggak dibuat-buat, dan itu langka.</span>
+        </button>
+        <button class="flip-card" onclick="flipCard(this)">
+          <span class="flip-front">?</span>
+          <span class="flip-back">Kamu bikin orang lain ngerasa didengerin. Itu hadiah yang nggak semua orang punya.</span>
+        </button>
+        <button class="flip-card" onclick="flipCard(this)">
+          <span class="flip-front">?</span>
+          <span class="flip-back">Selera humor kamu pas. Bisa bikin ketawa tanpa maksa.</span>
+        </button>
+        <button class="flip-card" onclick="flipCard(this)">
+          <span class="flip-front">?</span>
+          <span class="flip-back">Yang paling penting: kamu itu... ya kamu. Nggak perlu jadi siapapun selain dirimu sendiri.</span>
+        </button>
+      </div>
+      <button class="btn primary hidden" id="btn-to-step8" onclick="nextStep(8)">
+        Lanjut <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </section>
+
+    <!-- STEP 8: LOVE METER -->
+    <section class="step" id="step-8">
+      <div class="icon-anim">💖</div>
+      <h1>Isi Dulu Meterannya</h1>
+      <p>Ketuk hati di bawah <strong>5 kali</strong> buat "charge" sebelum pertanyaan inti.</p>
+      <button id="heart-btn" class="heart-btn" onclick="tapHeart()">💗</button>
+      <div class="heart-meter">
+        <div class="heart-fill" id="heart-fill"></div>
+      </div>
+      <div class="star-counter" id="heart-counter">0 / 5</div>
+    </section>
+
+    <!-- STEP 9: PERTANYAAN INTI -->
+    <section class="step" id="step-9">
+      <div class="icon-anim" id="final-emoji">🤝✨</div>
+      <h1 id="final-question">Husnika, boleh nggak kita berteman lebih dekat?</h1>
+      <p id="final-subtext">Rasanya bakal seru banget kalau bisa sering ngobrol, tukar cerita, atau saling sharing hal-hal seru bareng kamu.</p>
+      <div class="btn-group" id="decision-btns">
+        <button id="btn-yes" class="btn primary" onclick="answerYes()">Boleh Banget! 🙌</button>
+        <button id="btn-no" class="btn secondary" onclick="answerNo()">Pikir-Pikir Dulu 🙈</button>
+      </div>
+      <div id="no-reply" class="result-copy hidden"></div>
+    </section>
+
+    <!-- STEP 10: PILIH AKTIVITAS + FINALE -->
+    <section class="step" id="step-10">
+      <div class="icon-anim">🎉</div>
+      <h1>Yeay! Satu Langkah Lagi</h1>
+      <p>Pilih aktivitas pertama kita yuk:</p>
+      <div class="option-grid">
+        <button class="btn option" onclick="chooseActivity('Ngobrol & tukar cerita seru 💬', this)">Ngobrol Seru 💬</button>
+        <button class="btn option" onclick="chooseActivity('Mabar game bareng 🎮', this)">Mabar Game 🎮</button>
+        <button class="btn option" onclick="chooseActivity('Tukar rekomendasi lagu/film 🎧', this)">Tukar Playlist 🎧</button>
+        <button class="btn option" onclick="chooseActivity('Jajan atau nongkrong santai 🧋', this)">Jajan Santai 🧋</button>
+      </div>
+      <div id="result-copy" class="result-copy hidden"></div>
+      <div id="final-reveal" class="final-reveal hidden">
+        <div class="final-heart">💖</div>
+        <h2>Makasih ya, Husnika!</h2>
+        <p>Pilihan kamu tersimpan di sini. Sampai ketemu di obrolan pertama kita!</p>
+        <button class="btn primary" onclick="replay()">
+          Ulangi dari Awal <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
